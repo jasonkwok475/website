@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 672 420" role="img" aria-label="Schematic of a tendon-driven finger with three segments and one tendon running to a spool">
+<g fill="none" stroke-linecap="round">
+<path d="M150 318 L300 236" stroke="#15191d" stroke-width="70"></path><path d="M150 318 L300 236" stroke="#dde4e8" stroke-width="66"></path>
+<path d="M300 236 L430 206" stroke="#15191d" stroke-width="60"></path><path d="M300 236 L430 206" stroke="#e8edf0" stroke-width="56"></path>
+<path d="M430 206 L540 246" stroke="#15191d" stroke-width="50"></path><path d="M430 206 L540 246" stroke="#f3f5f6" stroke-width="46"></path>
+<path d="M76 372 L150 344 L302 259 L427 226 L535 262" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"></path>
+</g>
+<g fill="#ffffff" stroke="#15191d" stroke-width="2"><circle cx="150" cy="318" r="13"></circle><circle cx="300" cy="236" r="12"></circle><circle cx="430" cy="206" r="11"></circle></g>
+<circle cx="66" cy="350" r="25" fill="#ffffff" stroke="#c2410c" stroke-width="4"></circle><circle cx="66" cy="350" r="4" fill="#c2410c"></circle>
+<circle cx="535" cy="262" r="6" fill="#c2410c"></circle>
+<g class="labels" stroke="#15191d" stroke-width="1"><path d="M430 190 L430 108"></path><path d="M300 219 L300 108"></path></g>
+<path class="labels" d="M360 248 L400 330" stroke="#c2410c" stroke-width="1"></path>
+<g class="labels" font-size="22" fill="#15191d"><text x="365" y="92" text-anchor="middle">passive joints</text><text x="40" y="306">spool</text><text x="404" y="348" fill="#a83a0c">flexor tendon</text></g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 0 384 240" role="img" aria-label="Schematic of a vehicle steering by tilting its thrust"><g transform="translate(51 6) scale(0.6)">
+<path d="M215 24 L215 356" stroke="#7b868e" stroke-width="1.5" stroke-dasharray="4 6"></path>
+<path d="M180 92 C182 62 198 44 215 34 C232 44 248 62 250 92 L250 226 L180 226 Z" fill="#dde4e8" stroke="#15191d" stroke-width="2"></path>
+<path d="M180 180 L140 262 M250 180 L290 262" stroke="#15191d" stroke-width="2"></path>
+<g transform="rotate(-16 215 238)"><path d="M192 230 L238 230 L246 268 L184 268 Z" fill="#ffffff" stroke="#15191d" stroke-width="2"></path><path d="M215 274 L215 338" stroke="#c2410c" stroke-width="4"></path><path d="M205 330 L215 350 L225 330 Z" fill="#c2410c"></path></g>
+<circle cx="215" cy="238" r="7" fill="#c2410c"></circle>
+</g></svg>

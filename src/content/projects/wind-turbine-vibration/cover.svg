@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 640 400" role="img" aria-label="Schematic of a wind turbine tower with tracked points, beside an illustrative spectrum peaking near 0.33 hertz">
+<path d="M136 338 L146 120 L158 120 L168 338 Z" fill="#dde4e8" stroke="#15191d" stroke-width="2"></path>
+<g stroke="#15191d" stroke-width="2" fill="#f3f5f6"><path d="M152 108 L145 70 L152 14 L158 70 Z"></path><path d="M152 108 L188 122 L233 156 L182 133 Z"></path><path d="M152 108 L122 133 L71 156 L116 122 Z"></path><circle cx="152" cy="108" r="9"></circle></g>
+<path d="M152 338 C152 270 160 200 186 122" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 6"></path>
+<g fill="#c2410c"><circle cx="152" cy="310" r="5"></circle><circle cx="152" cy="268" r="5"></circle><circle cx="152" cy="226" r="5"></circle><circle cx="152" cy="184" r="5"></circle><circle cx="152" cy="144" r="5"></circle></g>
+<path d="M60 338 L246 338" stroke="#15191d" stroke-width="2"></path>
+<path d="M314 60 L314 300 L600 300" fill="none" stroke="#15191d" stroke-width="2"></path>
+<path d="M314 282 C350 280 374 274 388 236 C396 206 400 96 406 96 C412 96 416 208 426 240 C442 282 486 274 508 264 C520 258 526 254 534 262 C548 280 576 284 600 285" fill="none" stroke="#c2410c" stroke-width="3"></path>
+<g class="labels" font-size="22" fill="#15191d"><text x="420" y="104">0.33 Hz</text><text x="600" y="328" text-anchor="end">frequency</text><text x="314" y="46">response</text><text x="600" y="212" text-anchor="end" fill="#4a5763">illustrative</text></g>
+</svg>
