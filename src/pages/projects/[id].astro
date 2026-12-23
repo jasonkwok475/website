@@ -35,17 +35,6 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
         <p class="lead">{data.summary}</p>
 
         <div class="columns">
-          <div class="content">
-            {
-              (cover.svg || cover.src) && (
-                <figure>
-                  <Cover cover={cover} sizes="(max-width: 860px) 90vw, 700px" />
-                  {data.coverCaption && <figcaption>{data.coverCaption}</figcaption>}
-                </figure>
-              )
-            }
-            <div class="prose"><Content /></div>
-          </div>
           <aside class="tint" aria-label="Project details">
             <dl>
               {data.role && (<div><dt>My part</dt><dd>{data.role}</dd></div>)}
@@ -71,6 +60,17 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
               )}
             </dl>
           </aside>
+          <div class="content">
+            {
+              (cover.svg || cover.src) && (
+                <figure>
+                  <Cover cover={cover} sizes="(max-width: 860px) 90vw, 700px" />
+                  {data.coverCaption && <figcaption>{data.coverCaption}</figcaption>}
+                </figure>
+              )
+            }
+            <div class="prose"><Content /></div>
+          </div>
         </div>
 
         {
@@ -109,11 +109,16 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
     font: 400 1.4375rem / 1.45 var(--serif);
   }
 
+  /* The text wraps around the details box, then takes the full width below it. */
   .columns {
-    display: grid;
-    grid-template-columns: minmax(0, 43.75rem) minmax(0, 1fr);
-    gap: 2.5rem 4.5rem;
-    align-items: start;
+    display: flow-root;
+  }
+
+  /* Keep figures and heading rules beside the details box, not behind it. */
+  figure,
+  .prose :global(h2),
+  .prose :global(p:has(> img)) {
+    display: flow-root;
   }
 
   figure {
@@ -136,6 +141,9 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
   }
 
   aside {
+    float: right;
+    width: 19.25rem;
+    margin: 0 0 2.5rem 4.5rem;
     border: 1px solid var(--border);
     padding: 1.5rem;
   }
@@ -162,7 +170,15 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
 
   @media (max-width: 860px) {
     .columns {
-      grid-template-columns: minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
+    }
+
+    aside {
+      order: 1;
+      float: none;
+      width: auto;
+      margin: 2.5rem 0 0;
     }
   }
 
@@ -190,7 +206,8 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
 
   .prose :global(img) {
     display: block;
-    width: 100%;
+    max-height: 36rem;
+    width: auto;
   }
 
   .prose :global(p:has(> img)) {
