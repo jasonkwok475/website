@@ -21,6 +21,8 @@ export interface Project {
   type: ProjectType;
   topics: Topic[];
   keywords: string[];
+  /** Searchable, but not shown on cards. */
+  people: string;
   featured?: number;
   cover: Cover;
 }
@@ -77,6 +79,7 @@ export async function getProjects(): Promise<Project[]> {
         type: data.type,
         topics: data.topics,
         keywords: data.keywords,
+        people: data.collaborators ?? '',
         featured: data.featured,
         cover: await getCover(entry),
       };

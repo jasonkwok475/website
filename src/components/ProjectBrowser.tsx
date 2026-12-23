@@ -55,7 +55,7 @@ export default function ProjectBrowser({ projects }: { projects: Project[] }) {
       <div className="tools" role="search">
         <div className="tools-top">
           <div className="search">
-            <label htmlFor="project-search">Search projects, methods and tools</label>
+            <label htmlFor="project-search">Search projects, tools and people</label>
             <input
               id="project-search"
               type="search"
