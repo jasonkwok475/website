@@ -32,6 +32,7 @@ A missing field or an unknown topic stops the build, and the live site stays as 
 | Topics used as filters | `src/data/topics.ts` |
 | Portrait | `src/assets/portrait.jpg` |
 | CV download | `public/cv.pdf` |
+| Image shown when the site is shared | `public/social-preview.png` |
 
 The portrait and the CV download link stay hidden until those files exist.
 
