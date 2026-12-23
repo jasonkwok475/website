@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { href } from '../lib/paths';
 
 interface Props {
-  current?: 'Projects' | 'CV';
+  current?: 'Home' | 'Projects' | 'CV';
 }
 
 const { current } = Astro.props;
@@ -15,7 +15,7 @@ const links = [
 ---
 
 <header class="site-header">
-  <a class="site-name" href={href('')}>{site.name}</a>
+  {current !== 'Home' && <a class="site-name" href={href('')}>{site.name}</a>}
   <nav aria-label="Main">
     {
       links.map(({ label, path }) => (

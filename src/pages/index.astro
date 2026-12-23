@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Header from '../components/Header.astro';
 import ProjectCard from '../components/ProjectCard';
 import ResearchCarousel from '../components/ResearchCarousel';
 import { publications } from '../data/publications';
@@ -21,7 +22,8 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
 
 <Base>
   <main id="main">
-    <div class="section first-screen">
+    <div class="section page first-screen">
+      <div class="wrap"><Header current="Home" /></div>
       <div class="wrap landing">
         <aside>
           {
@@ -33,9 +35,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
             <h1>{site.name}</h1>
             <p>{site.position.map((line) => <span>{line}</span>)}</p>
           </div>
-          <nav aria-label="Main">
-            <a class="strong" href={href('cv/')}>Curriculum vitae</a>
-            <a class="strong" href={href('projects/')}>All projects</a>
+          <nav aria-label="Contact and profiles">
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <ExternalLink href={site.github}>GitHub</ExternalLink>
             <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
@@ -115,9 +115,14 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
   @media (min-width: 860px) {
     .first-screen {
       display: grid;
+      grid-template-rows: auto 1fr;
       align-items: center;
       min-height: calc(100svh - 8rem);
       padding-block: 2rem;
+    }
+
+    .first-screen :global(.site-header) {
+      margin-bottom: 1rem;
     }
 
     .first-screen .wrap {
@@ -127,7 +132,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
     /* Shrinks on short screens so the portrait never pushes Research out of view. */
     .portrait {
       width: auto;
-      height: clamp(10rem, 100svh - 37rem, 21.875rem);
+      height: clamp(10rem, 100svh - 36.5rem, 21.875rem);
       align-self: flex-start;
     }
   }
