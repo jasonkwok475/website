@@ -7,7 +7,8 @@ type: engineering
 topics: [Software]
 keywords: [Go, Python, Docker, protobuf, FastAPI, React, WebSocket, three.js]
 role: Software lead of a five-person team
-cover: ./architecture.svg
+cover: ./architecture.png
+coverAlt: Helios system architecture diagram
 links:
   - label: HeliosCore
     url: https://github.com/helios-data/helios-core
