@@ -14,6 +14,7 @@ coverCaption: Schematic. The curve is illustrative, not measured data.
 role: Built the optical-flow pipeline, ran the benchmark and the ablation studies, co-authored the paper
 collaborators: Mona Amer, Matheus De Oliveira, Mehrtash Motamedi and Dr. Carlos E. Ventura, in collaboration with the University of Chile
 paper: Submitted to Experimental Techniques, under review
+draft: true
 ---
 
 ## Question

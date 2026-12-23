@@ -15,6 +15,9 @@ paper: Conference abstract, Canadian Journal of Undergraduate Research, MURC 202
 links:
   - label: Read the abstract (PDF)
     url: https://cjur.ca/wp-content/uploads/2026/05/MURC-x-CJUR-2026.pdf#page=43
+  - label: LinkedIn post
+    url: https://www.linkedin.com/feed/update/urn:li:activity:7442616301744828418/
+cover: ./cover.jpg
 ---
 
 ## Question

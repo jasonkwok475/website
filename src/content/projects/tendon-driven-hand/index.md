@@ -11,6 +11,7 @@ featured: 1
 coverCaption: Schematic of a tendon-driven finger, not the lab's design.
 role: Integrating the lab's finger design into the hand
 collaborators: Prof. Chao Liu, Prime Robotics Lab, University of British Columbia
+draft: true
 ---
 
 ## Idea

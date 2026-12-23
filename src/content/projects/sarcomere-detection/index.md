@@ -9,8 +9,8 @@ when: Summer 2025
 type: research
 topics: [Computer vision, Machine learning, Biomedical]
 keywords: [tissue imaging, detection]
-featured: 4
 role: Developed the machine learning model
+draft: true
 ---
 
 ## Background

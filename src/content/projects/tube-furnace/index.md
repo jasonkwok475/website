@@ -8,6 +8,7 @@ type: engineering
 topics: [Materials, Mechanical design]
 keywords: [NMOS, annealing, thermal oxidation, semiconductor, microfabrication]
 role: Project lead
+draft: true
 ---
 
 ## Goal

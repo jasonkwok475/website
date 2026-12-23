@@ -8,6 +8,7 @@ topics: [Robotics, Controls, Mechanical design]
 keywords: [Dynamixel, gimbal, thrust vectoring, path following]
 role: Project manager
 collaborators: A 30-person student team in four sub-teams
+draft: true
 ---
 
 ## Goal
