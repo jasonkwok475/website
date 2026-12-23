@@ -1,0 +1,259 @@
+:root {
+  --ink: #1a2027;
+  --muted: #4a5763;
+  --accent: #0f4c81;
+  --accent-dark: #08304f;
+  --tint: #eef3f7;
+  --line: #b9c6d2;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --sans: 'Source Sans 3 Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.125rem / 1.55 var(--sans);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+h1,
+.display {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.875rem);
+}
+
+.display {
+  font-size: clamp(1.875rem, 3.4vw, 2.375rem);
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid #c2410c;
+  outline-offset: 2px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.section {
+  padding: 4rem 5%;
+}
+
+/* Pages with a header sit closer to the top. */
+.page {
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+}
+
+.tint {
+  background: var(--tint);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.rule-heading {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.125rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  z-index: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 3.5rem;
+}
+
+.site-name {
+  padding: 0.5rem 0;
+  font: 600 1.5rem / 1.3 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 1.375rem;
+}
+
+.site-header nav a {
+  padding: 0.625rem 0;
+}
+
+.site-header nav a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Project figures */
+
+.cover {
+  aspect-ratio: 16 / 10;
+  background: var(--tint);
+  overflow: hidden;
+}
+
+.cover svg,
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover img {
+  object-fit: cover;
+}
+
+.cover svg :is([stroke-width='1'], [stroke-width='1.5'], [stroke-width='2'], [stroke-width='3'], [stroke-width='4']) {
+  vector-effect: non-scaling-stroke;
+}
+
+.cover svg text {
+  font-family: var(--sans);
+}
+
+.tint .cover {
+  background: #fff;
+}
+
+.card .cover .labels {
+  display: none;
+}
+
+/* Project cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 2.5rem 2rem;
+}
+
+.card-grid.large {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+}
+
+.card {
+  min-width: 0;
+}
+
+.card h3 {
+  margin-top: 0.875rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.large .card h3 {
+  font: 600 1.5625rem / 1.25 var(--serif);
+}
+
+.large .card .cover .labels {
+  display: inline;
+}
+
+.card p {
+  margin-top: 0.375rem;
+}
+
+.card .meta {
+  margin-top: 0.125rem;
+}
+
+.card .tags,
+.card .why {
+  font-size: 1rem;
+}
+
+.card .why {
+  margin-top: 0.125rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    transition: opacity 0.35s;
+  }
+}

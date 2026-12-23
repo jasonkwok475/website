@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  current?: 'Projects' | 'CV';
+}
+
+const { current } = Astro.props;
+const links = [
+  { label: 'Home', path: '' },
+  { label: 'Projects', path: 'projects/' },
+  { label: 'CV', path: 'cv/' },
+];
+---
+
+<header class="site-header">
+  <a class="site-name" href={href('')}>{site.name}</a>
+  <nav aria-label="Main">
+    {
+      links.map(({ label, path }) => (
+        <a href={href(path)} aria-current={label === current ? 'page' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>

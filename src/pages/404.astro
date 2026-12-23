@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import { href } from '../lib/paths';
+---
+
+<Base title="Page not found" noindex>
+  <div class="section page">
+    <div class="wrap">
+      <Header />
+      <main id="main">
+        <h1>Page not found</h1>
+        <p>That page has moved or never existed. <a href={href('projects/')}>Browse all projects</a>.</p>
+      </main>
+    </div>
+  </div>
+</Base>
+
+<style>
+  p {
+    margin-top: 1rem;
+  }
+</style>
