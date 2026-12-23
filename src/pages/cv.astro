@@ -1,0 +1,81 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import CvSection from '../components/CvSection.astro';
+import Header from '../components/Header.astro';
+import { awards, education, leadership, research, skills, teaching } from '../data/cv';
+import { publications } from '../data/publications';
+import { site } from '../data/site';
+import { href } from '../lib/paths';
+
+// The download link appears once public/cv.pdf exists.
+const hasPdf = existsSync('public/cv.pdf');
+---
+
+<Base title="Curriculum vitae" description="Education, research, publications and leadership of Jason Kwok.">
+  <div class="section page">
+    <div class="wrap">
+      <Header current="CV" />
+      <main id="main">
+        <div class="title">
+          <h1>Curriculum vitae</h1>
+          {hasPdf && <a href={href('cv.pdf')}>Download PDF</a>}
+        </div>
+        <CvSection title="Education" entries={education} />
+        <CvSection title="Research" entries={research} />
+        <CvSection title="Publications">
+          {
+            publications.map(({ title, authors, venue, note, url }) => (
+              <p>
+                <Fragment set:html={authors.map((name) => (name === site.name ? `<strong>${name}</strong>` : name)).join(', ') + '. '} />
+                {url ? <a href={url}>{title}</a> : title}. <em>{venue}</em>. {note}.
+              </p>
+            ))
+          }
+        </CvSection>
+        <CvSection title="Engineering leadership" entries={leadership} />
+        <CvSection title="Awards">
+          <ul class="awards">
+            {awards.map(({ title, when }) => <li><span>{title}</span><span class="muted">{when}</span></li>)}
+          </ul>
+        </CvSection>
+        <CvSection title="Teaching and mentoring" entries={teaching} />
+        <CvSection title="Skills">
+          <div>{skills.map(({ group, items }) => <p><strong>{group}.</strong> {items}</p>)}</div>
+        </CvSection>
+      </main>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .title a {
+    padding: 0.5rem 0;
+    font-weight: 600;
+  }
+
+  .awards {
+    padding: 0;
+    list-style: none;
+  }
+
+  .awards li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.125rem 0;
+  }
+
+  .awards .muted {
+    white-space: nowrap;
+  }
+</style>
