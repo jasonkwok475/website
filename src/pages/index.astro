@@ -21,7 +21,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
 
 <Base>
   <main id="main">
-    <div class="section">
+    <div class="section first-screen">
       <div class="wrap landing">
         <aside>
           {
@@ -111,6 +111,27 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
     object-fit: cover;
   }
 
+  /* The introduction fills the first screen, leaving just the Research heading in view. */
+  @media (min-width: 860px) {
+    .first-screen {
+      display: grid;
+      align-items: center;
+      min-height: calc(100svh - 8rem);
+      padding-block: 2rem;
+    }
+
+    .first-screen .wrap {
+      width: 100%;
+    }
+
+    /* Shrinks on short screens so the portrait never pushes Research out of view. */
+    .portrait {
+      width: auto;
+      height: clamp(10rem, 100svh - 37rem, 21.875rem);
+      align-self: flex-start;
+    }
+  }
+
   aside h1 {
     font-size: 2.25rem;
   }
@@ -131,7 +152,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
   }
 
   aside nav :global(a) {
-    padding: 0.5rem 0;
+    padding: 0.375rem 0;
   }
 
   .strong {
