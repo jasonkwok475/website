@@ -3,8 +3,9 @@
   --muted: #4a5763;
   --accent: #0f4c81;
   --accent-dark: #08304f;
-  --tint: #eef3f7;
+  --tint: #fafafa;
   --line: #b9c6d2;
+  --border: #e3e5e7;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --sans: 'Source Sans 3 Variable', system-ui, sans-serif;
   color-scheme: light;
@@ -172,7 +173,8 @@ img {
 
 .cover {
   aspect-ratio: 16 / 10;
-  background: var(--tint);
+  border: 1px solid var(--border);
+  background: #fff;
   overflow: hidden;
 }
 
@@ -193,10 +195,6 @@ img {
 
 .cover svg text {
   font-family: var(--sans);
-}
-
-.tint .cover {
-  background: #fff;
 }
 
 .card .cover .labels {
