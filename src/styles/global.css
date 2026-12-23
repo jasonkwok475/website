@@ -22,10 +22,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Everything is sized in rem, so this one number scales the whole site on larger screens. */
+/* Everything is sized in rem, so this one number scales the whole site. It is compact on laptops
+   and grows with the window on bigger monitors, unless the window is too short. */
 @media (min-width: 860px) {
   html {
-    font-size: 83.333%;
+    font-size: clamp(83.333%, min(39.6% + 0.456vw, 1.9svh), 150%);
   }
 }
 
@@ -91,7 +92,7 @@ img {
 }
 
 .wrap {
-  max-width: 67.5rem;
+  max-width: max(67.5rem, 52vw);
   margin-inline: auto;
 }
 
