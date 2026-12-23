@@ -33,11 +33,12 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
         <p><a href={href('projects/')}>All projects</a></p>
         <h1>{data.headline ?? data.title}</h1>
         <p class="lead">{data.summary}</p>
+        {data.role && <p class="phone-role"><strong>My part:</strong> {data.role}</p>}
 
         <div class="columns">
           <aside class="tint" aria-label="Project details">
             <dl>
-              {data.role && (<div><dt>My part</dt><dd>{data.role}</dd></div>)}
+              {data.role && (<div class="role"><dt>My part</dt><dd>{data.role}</dd></div>)}
               {data.collaborators && (<div><dt>With</dt><dd>{data.collaborators}</dd></div>)}
               <div><dt>Where</dt><dd>{data.place}</dd></div>
               <div><dt>When</dt><dd>{formatWhen(data)}</dd></div>
@@ -109,6 +110,10 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
     font: 400 1.4375rem / 1.45 var(--serif);
   }
 
+  .phone-role {
+    display: none;
+  }
+
   /* The text wraps around the details box, then takes the full width below it. */
   .columns {
     display: flow-root;
@@ -173,6 +178,20 @@ if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related 
     .columns {
       display: flex;
       flex-direction: column;
+    }
+
+    /* The details box moves below the text, so the role is repeated up here instead. */
+    .lead {
+      margin-bottom: 1rem;
+    }
+
+    .phone-role {
+      display: block;
+      margin-bottom: 2rem;
+    }
+
+    .role {
+      display: none;
     }
 
     aside {

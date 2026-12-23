@@ -227,4 +227,43 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
       flex-basis: 100%;
     }
   }
+
+  /* On phones the photo sits beside the name, so the introduction starts on the first screen. */
+  @media (max-width: 859px) {
+    .landing {
+      gap: 2rem;
+    }
+
+    aside {
+      flex-basis: 100%;
+      max-width: none;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 6.5rem;
+    }
+
+    .portrait + div {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    aside h1 {
+      font-size: 1.75rem;
+    }
+
+    aside nav {
+      grid-column: 1 / -1;
+      flex-flow: row wrap;
+      gap: 0 0.8rem;
+    }
+
+    .page :global(.site-header) {
+      margin-bottom: 1.25rem;
+    }
+  }
 </style>
