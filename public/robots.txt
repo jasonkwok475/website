@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jasonkwok.net/sitemap-index.xml
+Sitemap: https://www.jasonkwok.net/sitemap-index.xml
