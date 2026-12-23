@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import CvSection from '../components/CvSection.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import Header from '../components/Header.astro';
 import { awards, education, leadership, research, skills, teaching } from '../data/cv';
 import { publications } from '../data/publications';
@@ -19,7 +20,7 @@ const hasPdf = existsSync('public/cv.pdf');
       <main id="main">
         <div class="title">
           <h1>Curriculum vitae</h1>
-          {hasPdf && <a href={href('cv.pdf')}>Download PDF</a>}
+          {hasPdf && <ExternalLink href={href('cv.pdf')}>Download PDF</ExternalLink>}
         </div>
         <CvSection title="Education" entries={education} />
         <CvSection title="Research" entries={research} />
@@ -28,7 +29,7 @@ const hasPdf = existsSync('public/cv.pdf');
             publications.map(({ title, authors, venue, note, url }) => (
               <p>
                 <Fragment set:html={authors.map((name) => (name === site.name ? `<strong>${name}</strong>` : name)).join(', ') + '. '} />
-                {url ? <a href={url}>{title}</a> : title}. <em>{venue}</em>. {note}.
+                {url ? <ExternalLink href={url}>{title}</ExternalLink> : title}. <em>{venue}</em>. {note}.
               </p>
             ))
           }
@@ -58,7 +59,7 @@ const hasPdf = existsSync('public/cv.pdf');
     margin-bottom: 2.5rem;
   }
 
-  .title a {
+  .title :global(a) {
     padding: 0.5rem 0;
     font-weight: 600;
   }

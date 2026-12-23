@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover';
+import ExternalLink from '../../components/ExternalLink.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard';
 import { href } from '../../lib/paths';
@@ -61,7 +62,7 @@ const related = getRelated(projects, entry.id);
               {data.links.length > 0 && (
                 <div>
                   <dt>Links</dt>
-                  {data.links.map(({ label, url }) => <dd><a href={url}>{label}</a></dd>)}
+                  {data.links.map(({ label, url }) => <dd><ExternalLink href={url}>{label}</ExternalLink></dd>)}
                 </div>
               )}
             </dl>
@@ -82,6 +83,15 @@ const related = getRelated(projects, entry.id);
     </div>
   </div>
 </Base>
+
+<script>
+  // Links written in a project's Markdown open in a new tab when they leave the site.
+  document.querySelectorAll<HTMLAnchorElement>('.prose a[href^="http"]').forEach((link) => {
+    if (link.host === location.host) return;
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
+</script>
 
 <style>
   h1 {

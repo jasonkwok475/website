@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import ProjectCard from '../components/ProjectCard';
 import ResearchCarousel from '../components/ResearchCarousel';
 import { publications } from '../data/publications';
@@ -36,8 +37,8 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
             <a class="strong" href={href('cv/')}>Curriculum vitae</a>
             <a class="strong" href={href('projects/')}>All projects</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={site.github}>GitHub</a>
-            <a href={site.linkedin}>LinkedIn</a>
+            <ExternalLink href={site.github}>GitHub</ExternalLink>
+            <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
           </nav>
         </aside>
         <div class="landing-main">
@@ -51,7 +52,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
               {
                 publications.map(({ title, authors, venue, note, url }) => (
                   <article>
-                    <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+                    <h3>{url ? <ExternalLink href={url}>{title}</ExternalLink> : title}</h3>
                     <p set:html={authors.map((name) => (name === site.name ? `<strong>${name}</strong>` : name)).join(', ')} />
                     <p class="muted"><em>{venue}</em>. {note}.</p>
                   </article>
@@ -129,7 +130,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
     gap: 2px;
   }
 
-  aside nav a {
+  aside nav :global(a) {
     padding: 0.5rem 0;
   }
 
