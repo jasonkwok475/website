@@ -2,12 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import ProjectBrowser from '../../components/ProjectBrowser';
+import SectionNav from '../../components/SectionNav.astro';
+import { PROJECT_TYPES, TYPE_LABELS } from '../../data/topics';
 import { getProjects } from '../../lib/projects';
 
 const projects = await getProjects();
 ---
 
 <Base title="Projects" description="Research, engineering systems and prototypes by Jason Kwok.">
+  <SectionNav sections={PROJECT_TYPES.map((type) => ({ id: type, label: TYPE_LABELS[type] }))} />
   <div class="section page">
     <div class="wrap">
       <Header current="Projects" />

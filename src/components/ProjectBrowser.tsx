@@ -36,7 +36,7 @@ export default function ProjectBrowser({ projects }: { projects: Project[] }) {
     if (topic) params.set('topic', topic);
     if ((view === 'List') !== projects.length > LIST_THRESHOLD) params.set('view', view.toLowerCase());
     const search = params.toString();
-    window.history.replaceState(null, '', search ? `?${search}` : window.location.pathname);
+    window.history.replaceState(null, '', `${window.location.pathname}${search && `?${search}`}${window.location.hash}`);
   }, [query, topic, view, ready, projects.length]);
 
   const topics = useMemo(
@@ -128,7 +128,7 @@ export default function ProjectBrowser({ projects }: { projects: Project[] }) {
           const group = matches.filter(({ project }) => project.type === type);
           if (group.length === 0) return null;
           return (
-            <section key={type} className="project-group">
+            <section key={type} id={type} className="project-group">
               <h2 className="rule-heading">{TYPE_LABELS[type]}</h2>
               <div className={type === 'research' ? 'card-grid large' : 'card-grid'}>
                 {group.map(({ project, keywords }) => (

@@ -6,6 +6,7 @@ import ExternalLink from '../components/ExternalLink.astro';
 import Header from '../components/Header.astro';
 import ProjectCard from '../components/ProjectCard';
 import ResearchCarousel from '../components/ResearchCarousel';
+import SectionNav from '../components/SectionNav.astro';
 import { publications } from '../data/publications';
 import { site } from '../data/site';
 import { href } from '../lib/paths';
@@ -21,6 +22,14 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
 ---
 
 <Base>
+  <SectionNav
+    sections={[
+      { id: 'introduction', label: 'Introduction' },
+      { id: 'publications', label: 'Publications' },
+      ...(featured.length > 0 ? [{ id: 'research', label: 'Research' }] : []),
+      { id: 'systems', label: 'Systems and prototypes' },
+    ]}
+  />
   <main id="main">
     <div class="section page first-screen">
       <div class="wrap"><Header current="Home" /></div>
@@ -42,11 +51,11 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
           </nav>
         </aside>
         <div class="landing-main">
-          <section aria-label="Introduction">
+          <section id="introduction" aria-label="Introduction">
             <p class="lead">{site.lead}</p>
             <p class="intro">{site.intro}</p>
           </section>
-          <section>
+          <section id="publications">
             <h2 class="rule-heading">Publications</h2>
             <div class="publications">
               {
@@ -66,7 +75,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
 
     {
       featured.length > 0 && (
-        <section class="section band">
+        <section id="research" class="section band">
           <div class="wrap">
             <h2 class="display">Research</h2>
             <ResearchCarousel client:visible projects={featured} />
@@ -75,7 +84,7 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
       )
     }
 
-    <section class="section">
+    <section id="systems" class="section">
       <div class="wrap">
         <h2 class="display">Systems and prototypes</h2>
         <div class="card-grid">
@@ -88,6 +97,16 @@ const systems = projects.filter((project) => project.type !== 'research').slice(
 </Base>
 
 <style>
+  /* Full-width sections already have space above their headings. */
+  #introduction {
+    scroll-margin-top: 100vh;
+  }
+
+  #research,
+  #systems {
+    scroll-margin-top: 0;
+  }
+
   .landing {
     display: flex;
     flex-wrap: wrap;

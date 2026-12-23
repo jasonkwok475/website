@@ -149,6 +149,17 @@ img {
   white-space: nowrap;
 }
 
+/* Leave some space above a section reached from a link. */
+[id] {
+  scroll-margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Header */
 
 .site-header {

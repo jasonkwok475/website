@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import CvSection from '../components/CvSection.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Header from '../components/Header.astro';
+import SectionNav from '../components/SectionNav.astro';
 import { awards, education, leadership, research, skills, teaching } from '../data/cv';
 import { publications } from '../data/publications';
 import { site } from '../data/site';
@@ -11,9 +12,14 @@ import { href } from '../lib/paths';
 
 // The download link appears once public/cv.pdf exists.
 const hasPdf = existsSync('public/cv.pdf');
+
+const sections = ['Education', 'Research', 'Publications', 'Engineering leadership', 'Awards', 'Teaching and mentoring', 'Skills'].map(
+  (label) => ({ id: label.toLowerCase().replaceAll(' ', '-'), label }),
+);
 ---
 
 <Base title="Curriculum vitae" description="Education, research, publications and leadership of Jason Kwok.">
+  <SectionNav sections={sections} />
   <div class="section page">
     <div class="wrap">
       <Header current="CV" />

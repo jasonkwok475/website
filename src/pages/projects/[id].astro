@@ -5,6 +5,7 @@ import Cover from '../../components/Cover';
 import ExternalLink from '../../components/ExternalLink.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard';
+import SectionNav from '../../components/SectionNav.astro';
 import { href } from '../../lib/paths';
 import { formatWhen, getProjects, getRelated } from '../../lib/projects';
 
@@ -15,13 +16,16 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const projects = await getProjects();
 const { cover } = projects.find(({ id }) => id === entry.id)!;
 const related = getRelated(projects, entry.id);
+const sections = headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => ({ id: slug, label: text }));
+if (related.length > 0) sections.push({ id: 'related-projects', label: 'Related projects' });
 ---
 
 <Base title={data.title} description={data.summary}>
+  <SectionNav sections={sections} />
   <div class="section page">
     <div class="wrap">
       <Header />
@@ -71,7 +75,7 @@ const related = getRelated(projects, entry.id);
 
         {
           related.length > 0 && (
-            <section class="related">
+            <section id="related-projects" class="related">
               <h2 class="rule-heading">Related projects</h2>
               <div class="card-grid">
                 {related.map((project) => <ProjectCard project={project} />)}
