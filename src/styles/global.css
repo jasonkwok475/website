@@ -4,6 +4,7 @@
   --accent: #0f4c81;
   --accent-dark: #08304f;
   --tint: #fafafa;
+  --band: #f0f0ef;
   --line: #b9c6d2;
   --border: #e3e5e7;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
@@ -102,6 +103,11 @@ img {
 .page {
   padding-top: 2rem;
   padding-bottom: 5rem;
+}
+
+.band {
+  border-block: 1px solid #dcdcda;
+  background: var(--band);
 }
 
 .tint {
