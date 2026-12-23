@@ -12,7 +12,7 @@ keywords: [SAM2, optical flow, Farneback, OpenCV, POD, FDD, SSI-COV, modal analy
 featured: 2
 coverCaption: Schematic. The curve is illustrative, not measured data.
 role: Built the optical-flow pipeline, ran the benchmark and the ablation studies, co-authored the paper
-collaborators: Mona Amer and Dr. Carlos E. Ventura, UBC Earthquake Engineering Facility, in collaboration with the University of Chile
+collaborators: Mona Amer, Matheus De Oliveira, Mehrtash Motamedi and Dr. Carlos E. Ventura, in collaboration with the University of Chile
 paper: Submitted to Experimental Techniques, under review
 ---
 

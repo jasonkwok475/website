@@ -1,6 +1,6 @@
 ---
 title: SignRPG
-summary: A fantasy game played entirely in American Sign Language.
+summary: A fantasy game you control by signing letters in American Sign Language.
 place: Hack the Coast 2026
 award: Best Game Design, Hack the Coast
 start: "2026-02"
