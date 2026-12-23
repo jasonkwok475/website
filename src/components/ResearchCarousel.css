@@ -42,14 +42,14 @@
 }
 
 .carousel-tabs {
-  flex: 999 1 300px;
+  flex: 999 1 18.75rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr));
   gap: 0 1rem;
 }
 
 .carousel-tabs button {
-  min-height: 56px;
+  min-height: 3.5rem;
   padding: 0.625rem 0;
   border: 0;
   border-top: 3px solid var(--line);
@@ -74,8 +74,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1px solid var(--accent);
   background: #fff;

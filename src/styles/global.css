@@ -21,6 +21,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Everything is sized in rem, so this one number scales the whole site on larger screens. */
+@media (min-width: 860px) {
+  html {
+    font-size: 83.333%;
+  }
+}
+
 body {
   margin: 0;
   background: #fff;
@@ -83,7 +90,7 @@ img {
 }
 
 .wrap {
-  max-width: 1080px;
+  max-width: 67.5rem;
   margin-inline: auto;
 }
 
@@ -205,12 +212,12 @@ img {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
   gap: 2.5rem 2rem;
 }
 
 .card-grid.large {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27.5rem), 1fr));
 }
 
 .card {
@@ -242,7 +249,7 @@ img {
 
 .card .tags,
 .card .why {
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
 .card .why {
